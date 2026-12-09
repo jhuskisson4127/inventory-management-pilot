@@ -1,8 +1,9 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import{createRoot}from'react-dom/client';
 
-import{Boxes,LayoutDashboard,Package,ClipboardList,Upload,Plus,Search,ArrowDownToLine,TriangleAlert,TrendingUp,Warehouse,ChevronDown,X,Check,RefreshCw}from'lucide-react';
+import{Boxes,LayoutDashboard,Package,ClipboardList,Upload,Plus,Search,ArrowDownToLine,TriangleAlert,TrendingUp,Warehouse,ChevronDown,X,Check,RefreshCw,Eye,LockKeyhole,ShieldCheck}from'lucide-react';
 import'./style.css';
+import './login.css';
 
 const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '');
 
@@ -85,21 +86,65 @@ function App() {
     signOutError={error} onExpired={() => window.location.replace('/login')} />;
  }
 
- return <main className="login-page">
-  <section className="modal" aria-labelledby="login-title">
-   <div className="brand-mark">H&amp;M</div>
-   <h1 id="login-title">Inventory sign in</h1>
-   {checking ? <p role="status">Checking your session…</p> :
-    <form onSubmit={signIn}>
-     <div className="form-grid">
-      <label className="span-two">Username<input name="username" autoComplete="username" maxLength={64} required /></label>
-      <label className="span-two">Password<input name="password" type="password" autoComplete="current-password" maxLength={1024} required /></label>
+ return <LoginPage checking={checking} busy={busy} error={error} onSignIn={signIn} />;
+}
+
+const benefits = [
+ [Eye, 'Real-time inventory visibility'],
+ [TrendingUp, 'Intelligent reorder recommendations'],
+ [Boxes, 'Improved operational efficiency'],
+ [ClipboardList, 'Inventory discrepancy detection'],
+];
+
+function LoginPage({ checking, busy, error, onSignIn }) {
+ return <div className="login-page">
+  <main className="login-layout">
+   <section className="login-intro" aria-labelledby="login-headline">
+    <div className="login-brand">
+     <span className="login-monogram">H&amp;M</span>
+     <div>
+      <strong>Inventory Management System</strong>
+      <small>Huskisson &amp; Morris <span aria-hidden="true">|</span> MMIS 6299</small>
      </div>
-     {error && <p role="alert" className="error">{error}</p>}
-     <div className="modal-actions"><button className="button primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></div>
-    </form>}
-  </section>
- </main>;
+    </div>
+    <div className="login-project">
+     <h1 id="login-headline">Smarter Inventory.<br />Better Decisions.</h1>
+     <section>
+      <h2>Project Overview</h2>
+      <p>Transform inventory management with a centralized, intuitive solution that improves inventory visibility, streamlines operations, and supports informed purchasing decisions.</p>
+     </section>
+     <section>
+      <h2>Project Objective</h2>
+      <p>Reduce stockouts, minimize excess inventory, improve inventory accuracy, and simplify replenishment through actionable insights and automated reorder recommendations.</p>
+     </section>
+     <ul className="login-benefits" aria-label="Business benefits">
+      {benefits.map(([Icon, label]) => <li key={label}><Icon size={21} aria-hidden="true" />{label}</li>)}
+     </ul>
+    </div>
+   </section>
+   <section className="login-access" aria-labelledby="login-title">
+    <div className="login-card">
+     <div className="login-lock"><LockKeyhole size={28} aria-hidden="true" /></div>
+     <h2 id="login-title">Welcome Back</h2>
+     <p className="login-subtitle">Sign in to manage your inventory</p>
+     <form onSubmit={onSignIn}>
+      <label>Username
+       <input name="username" placeholder="Enter your username" autoComplete="username" autoCapitalize="none" maxLength={64} required />
+      </label>
+      <label>Password
+       <input name="password" placeholder="Enter your password" type="password" autoComplete="current-password" maxLength={1024} required />
+      </label>
+      {error && <p role="alert" className="login-error">{error}</p>}
+      <button type="submit" disabled={busy || checking}>
+       {checking ? 'Checking session…' : busy ? 'Signing in…' : 'Sign In'}
+      </button>
+     </form>
+     <p className="login-security"><ShieldCheck size={16} aria-hidden="true" />Secure access for authorized users</p>
+    </div>
+   </section>
+  </main>
+  <footer className="login-footer">Georgia College &amp; State University <span aria-hidden="true">|</span> MMIS 6299 <span aria-hidden="true">|</span> H&amp;M</footer>
+ </div>;
 }
 
 function Inventory({ username, signingOut, signOut, signOutError, onExpired }){

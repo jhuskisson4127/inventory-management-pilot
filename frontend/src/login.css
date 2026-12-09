@@ -1,0 +1,141 @@
+body:has(.login-page) { min-width: 0; }
+
+.login-page {
+  --login-navy: #0b2345;
+  --login-blue: #164b8a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f7fc;
+  color: var(--login-navy);
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1.36fr 1fr;
+  flex: 1;
+}
+
+.login-intro {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 5vw, 5.5rem);
+  color: white;
+  background: linear-gradient(105deg, rgba(7, 27, 55, .96), rgba(10, 39, 72, .81)),
+              #0b2345 url('./assets/login-warehouse.webp') center / cover no-repeat;
+}
+
+.login-brand { display: flex; align-items: center; gap: 1rem; }
+.login-monogram {
+  display: grid;
+  place-items: center;
+  min-width: 3.9rem;
+  height: 3.7rem;
+  border: 1px solid #93b6de;
+  border-radius: 10px;
+  font-size: 1.24rem;
+  font-weight: 800;
+}
+.login-brand strong { display: block; font-size: clamp(1rem, 2vw, 1.4rem); }
+.login-brand small { color: #d6e5f5; display: block; margin-top: .35rem; }
+.login-brand small span { margin-inline: .25rem; }
+
+.login-project { margin-block: auto; padding-top: clamp(2rem, 5vh, 4rem); max-width: 41rem; }
+.login-project h1 {
+  color: white;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  margin: 0 0 1.8rem;
+}
+.login-project section + section { margin-top: 1.1rem; }
+.login-project h2 { color: white; font-size: 1.08rem; margin: 0 0 .35rem; }
+.login-project p { color: #e0ebf7; line-height: 1.55; margin: 0; max-width: 38rem; }
+.login-benefits {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid #8eacd174;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1.3rem;
+}
+.login-benefits li { display: flex; gap: .65rem; align-items: center; line-height: 1.35; }
+.login-benefits svg { color: #96c6ff; flex: none; }
+
+.login-access { display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 4.5rem); }
+.login-card {
+  width: min(100%, 420px);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  background: white;
+  border: 1px solid #dce5f1;
+  border-radius: 18px;
+  box-shadow: 0 20px 55px #132e5014;
+}
+.login-lock {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: #e9f1fc;
+  color: var(--login-blue);
+}
+.login-card h2 { margin: 0; text-align: center; font-size: 2rem; letter-spacing: -.045em; }
+.login-subtitle { margin: .4rem 0 1.75rem; color: #53647b; text-align: center; }
+.login-card form { display: grid; gap: 1rem; }
+.login-card label { display: grid; gap: .4rem; font-weight: 650; }
+.login-card input {
+  width: 100%;
+  min-height: 48px;
+  padding: .72rem .85rem;
+  border: 1px solid #aabbd0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--login-navy);
+  background-color: white;
+}
+.login-card button {
+  min-height: 48px;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--login-navy);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+}
+.login-card button:hover:enabled { background: var(--login-blue); }
+.login-card button:disabled { opacity: .7; cursor: wait; }
+.login-card :is(input, button):focus-visible { outline: 3px solid #3779c8; outline-offset: 2px; }
+.login-error { color: #8d2020; background: #fff0f0; padding: .65rem; border-radius: 8px; margin: 0; }
+.login-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  color: #53647b;
+  font-size: .83rem;
+  margin: 1.15rem 0 0;
+}
+.login-security svg { flex: none; }
+.login-footer {
+  background: #081c38;
+  color: #e0ebf7;
+  padding: 1rem;
+  text-align: center;
+  font-size: .84rem;
+}
+.login-footer span { padding-inline: .45rem; }
+
+@media (max-width: 760px) {
+  .login-layout { grid-template-columns: minmax(0, 1fr); }
+  .login-intro { padding: 1.75rem 1.4rem; }
+  .login-access { padding: 1.5rem 1.2rem 2rem; }
+}
+
+@media (max-width: 375px) {
+  .login-benefits { grid-template-columns: minmax(0, 1fr); }
+}
