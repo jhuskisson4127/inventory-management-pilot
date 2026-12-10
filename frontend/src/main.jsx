@@ -6,6 +6,7 @@ import'./style.css';
 import './login.css';
 
 const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '');
+const tabSessionKey = 'inventory.signed-in';
 const dashboardDate = new Intl.DateTimeFormat('en-US', {
  timeZone: 'America/New_York',
  weekday: 'long',
@@ -44,7 +45,15 @@ function App() {
   window.addEventListener('pagehide', hideCachedPage);
   window.addEventListener('pageshow', reloadCachedPage);
   apiRequest('/api/auth/session')
-   .then(setSession)
+   .then(async currentSession => {
+    if (sessionStorage.getItem(tabSessionKey)) {
+     setSession(currentSession);
+     return;
+    }
+    // A fresh tab must sign in again even if the browser still has the cookie.
+    await apiRequest('/api/auth/logout', { method: 'POST' });
+    if (window.location.pathname !== '/login') window.location.replace('/login');
+   })
    .catch(error => {
     if (error.status === 401 && window.location.pathname === '/inventory') {
      window.location.replace('/login');
@@ -67,6 +76,7 @@ function App() {
   setError('');
   try {
    await apiRequest('/api/auth/login', { method: 'POST', body });
+   sessionStorage.setItem(tabSessionKey, '1');
    window.location.replace('/inventory');
   } catch (error) {
    setError(error.message);
@@ -80,6 +90,7 @@ function App() {
   setError('');
   try {
    await apiRequest('/api/auth/logout', { method: 'POST' });
+   sessionStorage.removeItem(tabSessionKey);
    window.location.replace('/login');
   } catch (error) {
    setError(error.message);
@@ -150,7 +161,6 @@ function LoginPage({ checking, busy, error, onSignIn }) {
     </div>
    </section>
   </main>
-  <footer className="login-footer">Georgia College &amp; State University <span aria-hidden="true">|</span> MMIS 6299 <span aria-hidden="true">|</span> H&amp;M</footer>
  </div>;
 }
 

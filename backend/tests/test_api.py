@@ -67,6 +67,8 @@ def test_login_logout_and_session_replay():
         cookie = response.headers["set-cookie"]
         for attribute in ("__Host-inventory_session=", "HttpOnly", "Secure", "SameSite=lax", "Path=/"):
             assert attribute in cookie
+        assert "max-age=" not in cookie.lower()
+        assert "expires=" not in cookie.lower()
         assert credentials["password"] not in response.text
         assert browser.get("/api/auth/session").json() == {"username": credentials["username"]}
         token = browser.cookies.get(cookie_name())

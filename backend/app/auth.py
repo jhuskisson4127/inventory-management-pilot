@@ -125,7 +125,7 @@ def login(credentials: Credentials, request: Request, response: Response, db: Se
         expires_at=now + session_seconds,
     ))
     db.commit()
-    response.set_cookie(cookie_name(), token, max_age=session_seconds, path="/",
+    response.set_cookie(cookie_name(), token, path="/",
                         secure=settings.session_cookie_secure, httponly=True, samesite="lax")
     return {"username": username}
 
