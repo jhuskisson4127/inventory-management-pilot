@@ -122,7 +122,7 @@ function LoginPage({ checking, busy, error, onSignIn }) {
      <span className="login-monogram">H&amp;M</span>
      <div>
       <strong>Inventory Management System</strong>
-      <small>Huskisson &amp; Morris <span aria-hidden="true">|</span> MMIS 6299</small>
+      <small>Huskisson &amp; Morris <span aria-hidden="true">|</span> An IT Advisory and Application Delivery Firm</small>
      </div>
     </div>
     <div className="login-project">
