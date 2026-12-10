@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import{createRoot}from'react-dom/client';
 
 import{Boxes,LayoutDashboard,Package,ClipboardList,Upload,Plus,Search,ArrowDownToLine,TriangleAlert,TrendingUp,Warehouse,ChevronDown,X,Check,RefreshCw,Eye,LockKeyhole,ShieldCheck}from'lucide-react';
@@ -115,6 +115,15 @@ const benefits = [
 ];
 
 function LoginPage({ checking, busy, error, onSignIn }) {
+ const formRef = useRef(null);
+
+ useEffect(() => {
+  const clearCredentials = () => formRef.current?.reset();
+  clearCredentials();
+  window.addEventListener('pageshow', clearCredentials);
+  return () => window.removeEventListener('pageshow', clearCredentials);
+ }, []);
+
  return <div className="login-page">
   <main className="login-layout">
    <section className="login-intro" aria-labelledby="login-headline">
@@ -145,12 +154,12 @@ function LoginPage({ checking, busy, error, onSignIn }) {
      <div className="login-lock"><LockKeyhole size={28} aria-hidden="true" /></div>
      <h2 id="login-title">Welcome Back</h2>
      <p className="login-subtitle">Sign in to manage your inventory</p>
-     <form onSubmit={onSignIn}>
+     <form ref={formRef} onSubmit={onSignIn} autoComplete="off">
       <label>Username
-       <input name="username" placeholder="Enter your username" autoComplete="username" autoCapitalize="none" maxLength={64} required />
+       <input name="username" placeholder="Enter your username" autoComplete="off" autoCapitalize="none" maxLength={64} required />
       </label>
       <label>Password
-       <input name="password" placeholder="Enter your password" type="password" autoComplete="current-password" maxLength={1024} required />
+       <input name="password" placeholder="Enter your password" type="password" autoComplete="off" maxLength={1024} required />
       </label>
       {error && <p role="alert" className="login-error">{error}</p>}
       <button type="submit" disabled={busy || checking}>
